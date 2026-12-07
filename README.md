@@ -24,6 +24,10 @@
 
 ## 架構
 
+![單房 PoC 架構圖](docs/architecture.svg)
+
+下面是目前觀察工具的軟體資料流：
+
 ```
 瀏覽器 observer/index.html
    │  每 2 秒 POST /api/sample {count: 16}
