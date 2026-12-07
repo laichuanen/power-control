@@ -122,9 +122,15 @@ python server.py
 
 ```powershell
 cd observer
-python -B -m unittest -v test_protocol.py
+python -B -m unittest -v test_protocol.py test_probe.py test_set_station.py test_relay.py
 node test-detail-ui.cjs
 ```
+
+現場工具（用法見各檔案開頭說明；都不要和 `server.py` 同時執行）：
+
+- `probe.py`：唯讀診斷，只送 Modbus 讀取指令與唯讀 DCON 查詢。
+- `set_station.py`：改 M-7065D 的站號，**會寫入設備**。不加 `--yes` 只做檢查；寫入前會確認對象是 M-7065D，避免誤寫電表。
+- `relay.py`：讀 M-7065D 繼電器狀態；加 `--relay N --on/--off --yes` 開關繼電器，**會寫入設備**，寫完讀回確認並記錄到 `relay-log.csv`。
 
 `audit_data.py` 會讀取 `observer/observations.csv` 並重新產生 `data-audit.json`。執行前，先把 `data/observations.csv` 複製到 `observer/`。
 

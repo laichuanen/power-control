@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="840" viewBox="0 0 1040 840" role="img" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title>power-control 單房 PoC 接線示意圖</title>
+<desc>低壓區：SOYAL AR-727 的 RS-485 端子（485＋、485−）並聯到 ACS-13M 電表（A+ 第 21 腳、B− 第 20 腳）與 M-7065D（第 7 腳 DATA+、第 8 腳 DATA−）；HDR-30-24 輸出 +V 接 M-7065D 第 9 腳 +Vs，−V 接第 10 腳 GND。電工區：線圈電源 L 接 M-7065D RL1COM，RL1NO 接 S-P30T A1，線圈電源 N 接 A2；房間電源 L、N 經 S-P30T 1/L1→2/T1、3/L2→4/T2 到房間負載；HDR-30-24 輸入 N、L 接 110V 插頭。</desc>
+<style>
+.t{font-size:13px;fill:#2C2C2A}
+.tb{font-size:14px;font-weight:700;fill:#2C2C2A}
+.ts{font-size:11.5px;fill:#5F5E5A}
+.tg{font-size:12px;fill:#B4B2A9}
+.tu{font-size:12px;font-weight:700;fill:#2C2C2A}
+.warn{font-size:11.5px;fill:#A32D2D}
+.box{fill:#FFFFFF;stroke:#888780;stroke-width:1}
+.acbox{fill:#FFFFFF;stroke:#993C1D;stroke-width:1;stroke-dasharray:5 3}
+.red{stroke:#E24B4A;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.grn{stroke:#1D9E75;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.ac{stroke:#993C1D;stroke-width:2;fill:none;stroke-dasharray:6 4;stroke-linejoin:round}
+.pin{fill:#EF9F27;stroke:#BA7517;stroke-width:0.8}
+.pg{fill:#E4E2DA;stroke:#B4B2A9;stroke-width:0.8}
+.pa{fill:#F0997B;stroke:#993C1D;stroke-width:0.8}
+</style>
+<rect x="0" y="0" width="1040" height="840" fill="#FFFFFF"/>
+
+<!-- 標題 -->
+<text x="20" y="32" font-size="18" font-weight="700" fill="#2C2C2A">單房 PoC 接線示意圖</text>
+<text class="ts" x="20" y="54">順序：① 接電源 → ② 接 RS-485（電表先拆）→ 程式改站號 → ③ 電表接回 → ④ 電工接 110V／220V　　端子以設備上印的字為準</text>
+
+<!-- 區域 -->
+<rect x="20" y="66" width="660" height="756" rx="10" fill="#F3F8F5" stroke="#CFE5DA"/>
+<rect x="690" y="66" width="330" height="756" rx="10" fill="#FCF1EC" stroke="#F0C9B8"/>
+<text x="40" y="90" font-size="14" font-weight="700" fill="#0F6E56">你可以自己接：24V 直流、RS-485 訊號</text>
+<text x="705" y="90" font-size="14" font-weight="700" fill="#A32D2D">④ ⚡ 電工施作：110V／220V</text>
+<text class="ts" x="705" y="108">斷電作業，並加過電流保護</text>
+
+<!-- 電腦 → SOYAL -->
+<rect class="box" x="40" y="105" width="170" height="50" rx="6"/>
+<text class="tu" x="125" y="126" text-anchor="middle">你的電腦</text>
+<text class="ts" x="125" y="144" text-anchor="middle">server.py · 192.168.1.10</text>
+<line x1="210" y1="130" x2="260" y2="130" stroke="#5F5E5A" stroke-width="2"/>
+<text class="ts" x="235" y="122" text-anchor="middle">網路線</text>
+
+<rect class="box" x="260" y="105" width="220" height="72" rx="6"/>
+<text class="tb" x="370" y="125" text-anchor="middle">SOYAL AR-727 i/CM</text>
+<text class="ts" x="370" y="142" text-anchor="middle">192.168.1.127</text>
+<text class="ts" x="290" y="167" text-anchor="middle">485−</text>
+<text class="ts" x="420" y="167" text-anchor="middle">485＋</text>
+<text class="warn" x="492" y="128">RS-485 端子實際位置</text>
+<text class="warn" x="492" y="144">待拍照確認</text>
+
+<!-- RS-485：綠線（−） -->
+<path class="grn" d="M290,181 V195 H60 V620 H380 V454 H412"/>
+<path class="grn" d="M130,620 V384"/>
+<!-- RS-485：紅線（＋） -->
+<path class="red" d="M420,181 V235 H130 V276"/>
+<path class="red" d="M360,235 V432 H412"/>
+<circle cx="360" cy="235" r="4.5" fill="#2C2C2A"/>
+<circle cx="130" cy="620" r="4.5" fill="#2C2C2A"/>
+<rect class="pin" x="286" y="173" width="8" height="8"/>
+<rect class="pin" x="416" y="173" width="8" height="8"/>
+
+<circle cx="232" cy="215" r="10" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.2"/>
+<text x="232" y="219.5" font-size="12" font-weight="700" fill="#0F6E56" text-anchor="middle">②</text>
+
+<!-- 電表 -->
+<rect class="box" x="80" y="280" width="170" height="100" rx="6"/>
+<rect class="pin" x="126" y="276" width="8" height="8"/>
+<rect class="pin" x="126" y="376" width="8" height="8"/>
+<text class="ts" x="140" y="298">A+（第 21 腳）</text>
+<text class="tb" x="165" y="324" text-anchor="middle">ADTEK ACS-13M</text>
+<text class="ts" x="165" y="342" text-anchor="middle">電表 · 站號 1</text>
+<text class="ts" x="140" y="370">B−（第 20 腳）</text>
+<text class="warn" x="142" y="406">② 接 M-7065D 之前，先在</text>
+<text class="warn" x="142" y="422">　 SOYAL 那端拆下這兩條</text>
+<text class="ts" x="142" y="444">③ 程式改好站號後再接回</text>
+
+<!-- M-7065D -->
+<rect x="420" y="280" width="240" height="250" rx="6" fill="#F1EFE8" stroke="#888780"/>
+<rect class="pg" x="412" y="296" width="8" height="8"/><text class="tg" x="428" y="304">1 IN4</text>
+<rect class="pg" x="412" y="318" width="8" height="8"/><text class="tg" x="428" y="326">2 IN3</text>
+<rect class="pg" x="412" y="340" width="8" height="8"/><text class="tg" x="428" y="348">3 IN2</text>
+<rect class="pg" x="412" y="362" width="8" height="8"/><text class="tg" x="428" y="370">4 IN1</text>
+<rect class="pg" x="412" y="384" width="8" height="8"/><text class="tg" x="428" y="392">5 IN.COM</text>
+<rect class="pg" x="412" y="406" width="8" height="8"/><text class="tg" x="428" y="414">6 INIT*</text>
+<rect class="pin" x="412" y="428" width="8" height="8"/><text class="tu" x="428" y="436">7 (Y)DATA+</text>
+<rect class="pin" x="412" y="450" width="8" height="8"/><text class="tu" x="428" y="458">8 (G)DATA−</text>
+<rect class="pin" x="412" y="472" width="8" height="8"/><text class="tu" x="428" y="480">9 (R)+Vs</text>
+<rect class="pin" x="412" y="494" width="8" height="8"/><text class="tu" x="428" y="502">10 (B)GND</text>
+
+<rect class="pg" x="660" y="296" width="8" height="8"/><text class="tg" x="652" y="304" text-anchor="end">RL5COM 20</text>
+<rect class="pg" x="660" y="318" width="8" height="8"/><text class="tg" x="652" y="326" text-anchor="end">RL5NO 19</text>
+<rect class="pg" x="660" y="340" width="8" height="8"/><text class="tg" x="652" y="348" text-anchor="end">RL4COM 18</text>
+<rect class="pg" x="660" y="362" width="8" height="8"/><text class="tg" x="652" y="370" text-anchor="end">RL4NO 17</text>
+<rect class="pg" x="660" y="384" width="8" height="8"/><text class="tg" x="652" y="392" text-anchor="end">RL3COM 16</text>
+<rect class="pg" x="660" y="406" width="8" height="8"/><text class="tg" x="652" y="414" text-anchor="end">RL3NO 15</text>
+<rect class="pg" x="660" y="428" width="8" height="8"/><text class="tg" x="652" y="436" text-anchor="end">RL2COM 14</text>
+<rect class="pg" x="660" y="450" width="8" height="8"/><text class="tg" x="652" y="458" text-anchor="end">RL2NO 13</text>
+<rect class="pa" x="660" y="472" width="8" height="8"/><text x="652" y="480" text-anchor="end" font-size="12" font-weight="700" fill="#993C1D">RL1COM 12</text>
+<rect class="pa" x="660" y="494" width="8" height="8"/><text x="652" y="502" text-anchor="end" font-size="12" font-weight="700" fill="#993C1D">RL1NO 11</text>
+
+<text class="ts" x="545" y="372" text-anchor="middle">ICP DAS</text>
+<text x="545" y="392" font-size="15" font-weight="700" fill="#2C2C2A" text-anchor="middle">M-7065D</text>
+<text class="ts" x="545" y="412" text-anchor="middle">站號：出廠 1</text>
+<text x="545" y="428" font-size="11.5" font-weight="700" fill="#A32D2D" text-anchor="middle">→ 要改成 2</text>
+<text class="ts" x="428" y="548">灰色端子都不要接</text>
+<text class="ts" x="428" y="564">（INIT* 碰到 GND 會進入重設模式）</text>
+
+<!-- 電源：HDR → M-7065D -->
+<path class="grn" d="M412,498 H405 V626 H480 V656"/>
+<path class="red" d="M412,476 H395 V638 H474 A6,6 0 0 1 486,638 H540 V656"/>
+
+<circle cx="412" cy="700" r="10" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.2"/>
+<text x="412" y="704.5" font-size="12" font-weight="700" fill="#0F6E56" text-anchor="middle">①</text>
+
+<rect class="box" x="430" y="660" width="180" height="80" rx="6"/>
+<rect class="pin" x="476" y="656" width="8" height="8"/>
+<rect class="pin" x="536" y="656" width="8" height="8"/>
+<text class="tu" x="480" y="680" text-anchor="middle">−V</text>
+<text class="tu" x="540" y="680" text-anchor="middle">＋V</text>
+<text class="tb" x="520" y="699" text-anchor="middle">Mean Well HDR-30-24</text>
+<text class="ts" x="520" y="715" text-anchor="middle">輸出 24V DC · 1.5A</text>
+<text class="ts" x="520" y="731" text-anchor="middle">（上方單孔 Vo Adj. 不要轉）</text>
+<rect class="pa" x="476" y="736" width="8" height="8"/>
+<rect class="pa" x="536" y="736" width="8" height="8"/>
+<path class="ac" d="M480,744 V772"/>
+<path class="ac" d="M540,744 V772"/>
+<text class="ts" x="472" y="762" text-anchor="end">N</text>
+<text class="ts" x="548" y="762">L</text>
+<rect class="acbox" x="440" y="772" width="160" height="40" rx="6"/>
+<text x="520" y="789" font-size="12" font-weight="700" fill="#A32D2D" text-anchor="middle">⚡ 110V 插頭</text>
+<text class="ts" x="520" y="805" text-anchor="middle">請有經驗的人接</text>
+
+<!-- 圖例 -->
+<rect x="36" y="652" width="300" height="146" rx="6" fill="#FFFFFF" stroke="#CFE5DA"/>
+<line x1="48" y1="670" x2="88" y2="670" class="red"/><text class="ts" x="96" y="674">紅線：接 ＋（+Vs、DATA+）</text>
+<line x1="48" y1="692" x2="88" y2="692" class="grn"/><text class="ts" x="96" y="696">綠線：接 −（GND、DATA−）</text>
+<line x1="48" y1="714" x2="88" y2="714" class="ac"/><text class="ts" x="96" y="718">⚡ 虛線：110V／220V，電工施作</text>
+<circle cx="68" cy="736" r="4.5" fill="#2C2C2A"/><text class="ts" x="96" y="740">黑點：接在一起（同一個端子鎖兩條線）</text>
+<path d="M48,758 H62 A6,6 0 0 1 74,758 H88" class="red"/><line x1="68" y1="748" x2="68" y2="768" class="grn"/><text class="ts" x="96" y="762">小拱橋：交叉但沒有接在一起</text>
+<rect class="pg" x="64" y="776" width="8" height="8"/><text class="ts" x="96" y="784">灰色端子：不要接</text>
+
+<!-- 電工區：線圈迴路 -->
+<rect class="acbox" x="705" y="150" width="130" height="55" rx="6"/>
+<text class="tu" x="770" y="171" text-anchor="middle">線圈電源 220V</text>
+<text class="ts" x="770" y="188" text-anchor="middle">電工提供</text>
+<rect class="pa" x="731" y="201" width="8" height="8"/>
+<rect class="pa" x="801" y="201" width="8" height="8"/>
+<text class="ts" x="742" y="226">L</text>
+<text class="ts" x="812" y="226">N</text>
+<path class="ac" d="M735,209 V476 H668"/>
+<path class="ac" d="M805,209 V440 H856"/>
+<path class="ac" d="M668,498 H856"/>
+
+<!-- 電工區：主迴路 -->
+<rect class="acbox" x="865" y="150" width="140" height="55" rx="6"/>
+<text class="tu" x="935" y="171" text-anchor="middle">房間電源 110V</text>
+<text class="ts" x="935" y="188" text-anchor="middle">配電箱，經斷路器</text>
+<rect class="pa" x="891" y="201" width="8" height="8"/>
+<rect class="pa" x="961" y="201" width="8" height="8"/>
+<text class="ts" x="902" y="226">L</text>
+<text class="ts" x="972" y="226">N</text>
+<path class="ac" d="M895,209 V296"/>
+<path class="ac" d="M965,209 V296"/>
+
+<rect class="box" x="860" y="300" width="145" height="300" rx="6"/>
+<rect class="pa" x="891" y="296" width="8" height="8"/>
+<rect class="pa" x="961" y="296" width="8" height="8"/>
+<rect class="pa" x="891" y="596" width="8" height="8"/>
+<rect class="pa" x="961" y="596" width="8" height="8"/>
+<rect class="pa" x="856" y="436" width="8" height="8"/>
+<rect class="pa" x="856" y="494" width="8" height="8"/>
+<text class="ts" x="895" y="322" text-anchor="middle">1/L1</text>
+<text class="ts" x="965" y="322" text-anchor="middle">3/L2</text>
+<text class="ts" x="895" y="590" text-anchor="middle">2/T1</text>
+<text class="ts" x="965" y="590" text-anchor="middle">4/T2</text>
+<text class="tu" x="872" y="444">A2</text>
+<text class="tu" x="872" y="502">A1</text>
+<text class="tb" x="932" y="360" text-anchor="middle">士林 S-P30T</text>
+<text class="ts" x="932" y="378" text-anchor="middle">接觸器</text>
+<text class="ts" x="948" y="458" text-anchor="middle">線圈</text>
+<text x="948" y="475" font-size="12" font-weight="700" fill="#A32D2D" text-anchor="middle">AC220V</text>
+<text class="ts" x="932" y="532" text-anchor="middle">線圈有電時</text>
+<text class="ts" x="932" y="548" text-anchor="middle">1↔2、3↔4 接通</text>
+
+<path class="ac" d="M895,604 V646"/>
+<path class="ac" d="M965,604 V646"/>
+<rect class="acbox" x="860" y="650" width="145" height="60" rx="6"/>
+<text class="tb" x="932" y="676" text-anchor="middle">房間負載</text>
+<text class="ts" x="932" y="694" text-anchor="middle">燈具、插座</text>
+
+<text class="warn" x="705" y="600">電工接好後，</text>
+<text class="warn" x="705" y="616">M-7065D 右排 RL1</text>
+<text class="warn" x="705" y="632">會帶電，通電時不要碰</text>
+
+<text class="warn" x="705" y="744">現場線圈是 AC220V，接 119V 不會動作。擇一：</text>
+<text class="ts" x="705" y="764">A. 從配電箱取 220V 給線圈</text>
+<text class="ts" x="705" y="782">B. 換 AC110V／AC120V 線圈，</text>
+<text class="ts" x="705" y="798">　 改接房間 110V</text>
+</svg>

@@ -8,6 +8,7 @@
 
 # observer 執行時產生的檔案（每次讀取都會變動）
 /observer/observations.csv
+/observer/relay-log.csv
 /observer/data-audit.json
 /observer/server.log
 /observer/server-error.log
