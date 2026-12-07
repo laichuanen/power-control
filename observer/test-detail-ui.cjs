@@ -1,0 +1,53 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const elements=new Map();
+function element(){return {value:'',textContent:'',innerHTML:'',dataset:{},style:{},options:[],children:[],append(x){this.children.push(x);this.options.push(x)},replaceChildren(){this.children=[]},addEventListener(){},getBoundingClientRect(){return {width:800,left:0}},getContext(){return new Proxy({},{get:()=>()=>{}})}};}
+const document={getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element};
+for(const [id,value] of Object.entries({range:'16',pair:'2',window:'30',axis:'auto'}))document.getElementById(id).value=value;
+let reads=0;
+let savedEvents=null;
+const sandbox={document,window:{devicePixelRatio:1,addEventListener(){}},localStorage:{getItem(){return null},setItem(k,v){savedEvents=JSON.parse(v)}},setTimeout(){},clearTimeout(){},setInterval(){},fetch(){reads++;return new Promise(()=>{})},URL,Blob,console};
+vm.createContext(sandbox);
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+vm.runInContext(html.split('<script>')[1].split('</script>')[0],sandbox);
+assert.equal(reads,1,'Page must start one read automatically');
+assert.equal(elements.get('markOn').disabled,true,'No samples yet');
+vm.runInContext(`
+ const now=Date.now();lastGood=now;
+ history=[{time:now-40000,pairs:[{address:2,floats:[100]}]},
+ {time:now-20000,pairs:[{address:2,floats:[1]}]},
+ {time:now-10000,pairs:[]},{time:now,pairs:[{address:2,floats:[3]}]}];draw();
+`,sandbox);
+assert.equal(elements.get('statMin').textContent,'1.000 A');
+assert.equal(elements.get('statMean').textContent,'2.000 A');
+assert.equal(elements.get('statMax').textContent,'3.000 A');
+assert.equal(elements.get('selectedValue').textContent,'3.000');
+elements.get('window').value='60';vm.runInContext('draw()',sandbox);
+assert.equal(elements.get('statMax').textContent,'100.000 A');
+vm.runInContext('lastGood=Date.now()-10000;draw()',sandbox);
+assert.equal(elements.get('selectedValue').textContent,'—');
+assert.match(elements.get('chartinfo').textContent,/歷史資料/);
+elements.get('markOn').onclick();
+assert.match(elements.get('eventStatus').textContent,/未新增標記/);
+assert.equal(savedEvents,null,'Stale sample must not produce an event');
+vm.runInContext('lastGood=history.at(-1).time;draw()',sandbox);
+assert.equal(elements.get('markOn').disabled,false);
+elements.get('markOn').onclick();
+assert.match(elements.get('eventStatus').textContent,/沒有控制電源/);
+assert.equal(savedEvents.length,1);
+assert.equal(savedEvents[0].i1,3);
+assert.equal(savedEvents[0].sampleTime,vm.runInContext('lastGood',sandbox));
+vm.runInContext('setRunning(false);updateMarkerState()',sandbox);
+assert.equal(elements.get('markOff').disabled,true,'Paused state blocks markers even with fresh data');
+elements.get('markOff').onclick();
+assert.equal(savedEvents.length,1);
+assert.equal(elements.get('resumeReading').hidden,false);
+vm.runInContext('running=true;failures=1;updateMarkerState()',sandbox);
+assert.equal(elements.get('markOn').disabled,true,'Latest error blocks markers');
+vm.runInContext('failures=0;history.at(-1).pairs=[];updateMarkerState()',sandbox);
+assert.equal(elements.get('markOn').disabled,true,'Missing I1 blocks markers');
+assert.equal(reads,1,'Markers never query or write the device');
+vm.runInContext('history=[];draw()',sandbox);
+assert.equal(elements.get('statMean').textContent,'—');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(ids.length,new Set(ids).size,'Duplicate element IDs');
+console.log('PASS: auto-start, time windows, statistics, stale/paused/error/missing-I1 guards, timestamped snapshot, manual-only markers, empty state, unique IDs.');

@@ -1,0 +1,9 @@
+{
+  "vendor_page": "https://www.adtek.com.tw/web/product/product_in.jsp?lang=en&pdid=PD1569493040161",
+  "download": "https://www.adtek.com.tw/uploads/product_tab/en/AD-SeeS-Mate_Ver_2_18_0.msi",
+  "package_version": "2.18.0",
+  "package_sha256": "bf0e360efd9f1d3755e6477dcb7a985e204f35ade4e7ca113898a4576ba7ddf9",
+  "embedded_file": "C:\\snapshot\\service\\products\\ACS-13.json",
+  "service_byte_offset": 50994741,
+  "method": "MSI database and cabinet read-only extraction; no installer or vendor executable executed"
+}

@@ -1,0 +1,893 @@
+{
+    "name": "CPM-30",
+    "displayName": "CPM-30",
+    "wireUDefine": {
+        "0": "1P2W",
+        "1": "1P3W",
+        "2": "3P3W1CT",
+        "3": "3P3W2CT",
+        "4": "3P3W3CT",
+        "5": "3P4W1CT",
+        "6": "3P4W3CT"
+    },
+    "wireURegister": "0x0000",
+    "channels": [
+        {
+            "name": "0",
+            "attributes": [
+                {
+                    "name": "u1",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x1000",
+                        "0x1001"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u2",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x1002",
+                        "0x1003"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u3",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x1004",
+                        "0x1005"
+                    ],
+                    "supportWireU": [
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "uAvg",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x1006",
+                        "0x1007"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u12",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x1008",
+                        "0x1009"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u23",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x100a",
+                        "0x100b"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u31",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x100c",
+                        "0x100d"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "uAvgll",
+                    "ratio": 10,
+                    "unit": "V",
+                    "registers": [
+                        "0x100e",
+                        "0x100f"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i1",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x1010",
+                        "0x1011"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i2",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x1012",
+                        "0x1013"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i3",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x1014",
+                        "0x1015"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "iAvg",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x1016",
+                        "0x1017"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "iNeutral",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x1018",
+                        "0x1019"
+                    ],
+                    "supportWireU": [
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "freq",
+                    "ratio": 100,
+                    "unit": "Hz",
+                    "registers": [
+                        "0x101a",
+                        "0x101b"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "pfAvg",
+                    "ratio": 1000,
+                    "unit": "",
+                    "registers": [
+                        "0x1022",
+                        "0x1023"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "pSum",
+                    "ratio": 1,
+                    "unit": "W",
+                    "registers": [
+                        "0x1032",
+                        "0x1033"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "qSum",
+                    "ratio": 1,
+                    "unit": "VAR",
+                    "registers": [
+                        "0x103a",
+                        "0x103b"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "voltageImbalance",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x1802",
+                        "0x1803"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "currentImbalance",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x1804",
+                        "0x1805"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "pDemandSum",
+                    "ratio": 1,
+                    "unit": "W",
+                    "registers": [
+                        "0x3006",
+                        "0x3007"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "qDemandSum",
+                    "ratio": 1,
+                    "unit": "VAR",
+                    "registers": [
+                        "0x300e",
+                        "0x300f"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i1Demand",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x3018",
+                        "0x3019"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i2Demand",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x301a",
+                        "0x301b"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i3Demand",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x301c",
+                        "0x301d"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "iAvgDemand",
+                    "ratio": 1000,
+                    "unit": "A",
+                    "registers": [
+                        "0x301e",
+                        "0x301f"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u1THD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x1908",
+                        "0x1909"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u2THD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x190a",
+                        "0x190b"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u3THD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x190c",
+                        "0x190d"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "uAvgTHD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x190e",
+                        "0x190f"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i1THD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x1928",
+                        "0x1929"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i2THD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x192a",
+                        "0x192b"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i3THD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x192c",
+                        "0x192d"
+                    ],
+                    "supportWireU": [
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "iAvgTHD",
+                    "ratio": 10,
+                    "unit": "%",
+                    "registers": [
+                        "0x192e",
+                        "0x192f"
+                    ],
+                    "supportWireU": [
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "activeEnergySum",
+                    "ratio": 10,
+                    "unit": "kWh",
+                    "registers": [
+                        "0x1408",
+                        "0x1409",
+                        "0x140a",
+                        "0x140b"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 9,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "reactiveEnergySum",
+                    "ratio": 10,
+                    "unit": "kVARh",
+                    "registers": [
+                        "0x1418",
+                        "0x1419",
+                        "0x141a",
+                        "0x141b"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 9,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseU2afterU1",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1080",
+                        "0x1081"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseU3afterU1",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1082",
+                        "0x1083"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseI1afterU1",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1084",
+                        "0x1085"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseI2afterU1",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1086",
+                        "0x1087"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseI3afterU1",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1088",
+                        "0x1089"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseU23afterU12",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x108a",
+                        "0x108b"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseU31afterU12",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x108c",
+                        "0x108d"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseI1afterU12",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x108e",
+                        "0x108f"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseI2afterU12",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1090",
+                        "0x1091"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "phaseI3afterU12",
+                    "ratio": 10,
+                    "unit": "degree",
+                    "registers": [
+                        "0x1092",
+                        "0x1093"
+                    ],
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u1THDRateStart",
+                    "ratio": 10,
+                    "unit": "",
+                    "registerFrom": "0x1a00",
+                    "registerTo": "0x1a3b",
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u2THDRateStart",
+                    "ratio": 10,
+                    "unit": "",
+                    "registerFrom": "0x1a7c",
+                    "registerTo": "0x1ab7",
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "u3THDRateStart",
+                    "ratio": 10,
+                    "unit": "",
+                    "registerFrom": "0x1af8",
+                    "registerTo": "0x1b33",
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i1THDRateStart",
+                    "ratio": 10,
+                    "unit": "",
+                    "registerFrom": "0x1ce8",
+                    "registerTo": "0x1d23",
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i2THDRateStart",
+                    "ratio": 10,
+                    "unit": "",
+                    "registerFrom": "0x1d64",
+                    "registerTo": "0x1d9f",
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "i3THDRateStart",
+                    "ratio": 10,
+                    "unit": "",
+                    "registerFrom": "0x1de0",
+                    "registerTo": "0x1e1b",
+                    "supportWireU": [
+                        "1P2W",
+                        "1P3W",
+                        "3P3W",
+                        "3P4W"
+                    ],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+﻿原始 observations.csv 樣本筆數：2743
+第一筆時間（原始 UTC）：2026-11-04T06:32:35.943255+00:00
+最後一筆時間（原始 UTC）：2026-11-11T07:50:18.358857+00:00
+欄位：time、start、count、response_hex、r0–r15。
+暫存器為 UInt16；Float32 解碼需兩個暫存器合併，依交接報告對應。
+data-audit.json 為原有稽核檔；本次重新稽核.json 為交接時離線重算。
+本次稽核是否通過，見本次離線驗證.txt 的退出碼、筆數與 invalid_csv_lines。
+未找到 lamp-events.csv；原瀏覽器內的人工標記需另行匯出。

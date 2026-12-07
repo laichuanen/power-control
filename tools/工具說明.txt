@@ -1,0 +1,6 @@
+﻿保存既有安裝檔：
+AD-SeeS-Mate_Ver_2_18_0.msi：ADTEK 原廠工具及資料定義來源。
+ModbusPollSetup64Bit.exe：Modbus 測試工具安裝檔；版本、授權與現場適用性需確認。
+SoyalDeviceTools.zip：SOYAL 工具封裝，原檔保留。
+本次未執行安裝，也未驗證上述安裝程式可正常安裝。
+原 installers/SoyalDeviceTools/SoyalToolSetup250729.exe 為 0 位元組空檔，未納入，避免誤認為可用安裝檔。

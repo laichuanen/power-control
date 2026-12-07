@@ -1,0 +1,21 @@
+{
+  "saved_rows_checked": 2743,
+  "valid_frames_and_matching_csv": 2743,
+  "invalid_csv_lines": [],
+  "max_absolute_error_r6_mean_of_r2_r4": 1.1920928955078125e-07,
+  "max_absolute_error_r12_sum_of_r8_r10": 1.9073486328125e-06,
+  "latest": {
+    "time": "2026-11-11T07:50:18.358857+00:00",
+    "float32_abcd": [
+      119.0051498413086,
+      1.3892664909362793,
+      1.7368649244308472,
+      1.563065767288208,
+      -7.017467498779297,
+      16.59630584716797,
+      9.578838348388672,
+      0.7526382803916931
+    ]
+  },
+  "conclusion": "Packet and CSV integrity can be verified. Register meaning, unit, CT scale, and device model are NOT established by these checks."
+}

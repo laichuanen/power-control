@@ -1,0 +1,47 @@
+﻿整理日期：2026-12-02
+測試環境：Python 3.13.5、Node.js v24.11.1
+本次只驗證離線資料與程式邏輯，未啟動硬體讀取。
+
+$ python -B -m unittest -v test_protocol.py
+exit_code=0
+test_bad_crc_is_not_measurement (test_protocol.ProtocolTests.test_bad_crc_is_not_measurement) ... ok
+test_captured_real_response (test_protocol.ProtocolTests.test_captured_real_response) ... ok
+test_closed_connection (test_protocol.ProtocolTests.test_closed_connection) ... ok
+test_exception_not_measurement (test_protocol.ProtocolTests.test_exception_not_measurement) ... ok
+test_partial_tcp_frames (test_protocol.ProtocolTests.test_partial_tcp_frames) ... ok
+test_wrong_station_rejected (test_protocol.ProtocolTests.test_wrong_station_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+
+
+$ node test-detail-ui.cjs
+exit_code=0
+PASS: auto-start, time windows, statistics, stale/paused/error/missing-I1 guards, timestamped snapshot, manual-only markers, empty state, unique IDs.
+
+
+$ python -B audit_data.py
+exit_code=0
+{
+  "saved_rows_checked": 2743,
+  "valid_frames_and_matching_csv": 2743,
+  "invalid_csv_lines": [],
+  "max_absolute_error_r6_mean_of_r2_r4": 1.1920928955078125e-07,
+  "max_absolute_error_r12_sum_of_r8_r10": 1.9073486328125e-06,
+  "latest": {
+    "time": "2026-11-11T07:50:18.358857+00:00",
+    "float32_abcd": [
+      119.0051498413086,
+      1.3892664909362793,
+      1.7368649244308472,
+      1.563065767288208,
+      -7.017467498779297,
+      16.59630584716797,
+      9.578838348388672,
+      0.7526382803916931
+    ]
+  },
+  "conclusion": "Packet and CSV integrity can be verified. Register meaning, unit, CT scale, and device model are NOT established by these checks."
+}

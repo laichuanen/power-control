@@ -1,0 +1,49 @@
+﻿原始相對路徑,位元組,修改時間_系統本地,收錄狀態
+current-observer/__pycache__/server.cpython-313.pyc,11795,2026-11-04T14:32:27.443717,未收錄：可重新產生的 Python 快取
+current-observer/__pycache__/test_protocol.cpython-313.pyc,4199,2026-11-04T14:32:27.441565,未收錄：可重新產生的 Python 快取
+current-observer/apply_vendor_map.py,5115,2026-11-04T14:55:35.994794,已分類收錄
+current-observer/audit_data.py,2270,2026-11-04T14:47:39.718623,已分類收錄
+current-observer/check-ui.js,12193,2026-11-11T15:32:59.201259,已分類收錄
+current-observer/data-audit.json,695,2026-11-11T16:03:15.143818,已分類收錄
+current-observer/detail-ui.js,8157,2026-11-11T15:32:57.857376,已分類收錄
+current-observer/index.html,21203,2026-11-11T15:32:59.201259,已分類收錄
+current-observer/meter-map.json,401,2026-11-04T14:55:37.715131,已分類收錄
+current-observer/observations.csv,652852,2026-11-11T15:50:18.358529,已分類收錄
+current-observer/server-error.log,0,2026-11-11T14:41:16.247422,已分類收錄
+current-observer/server.log,65,2026-11-11T14:41:16.354831,已分類收錄
+current-observer/server.py,6388,2026-11-04T14:31:28.642103,已分類收錄
+current-observer/simplify_ui.py,4359,2026-11-04T14:37:02.380768,已分類收錄
+current-observer/start.ps1,1142,2026-11-04T14:31:30.448214,已分類收錄
+current-observer/test-detail-ui.cjs,3737,2026-11-11T15:33:24.253031,已分類收錄
+current-observer/test_protocol.py,1331,2026-11-04T14:31:32.011316,已分類收錄
+current-observer/使用說明.txt,1667,2026-11-04T14:56:26.660509,已分類收錄
+installers/AD-SeeS-Mate_Ver_2_18_0.msi,307847680,2026-11-04T14:52:37.367583,已分類收錄
+installers/ModbusPollSetup64Bit.exe,4539736,2026-11-04T13:55:45.165636,已分類收錄
+installers/SoyalDeviceTools/SoyalToolSetup250729.exe,0,2026-11-04T13:56:19.464817,未收錄：0 位元組無效安裝檔
+installers/SoyalDeviceTools.zip,30045495,2026-11-04T13:56:05.412669,已分類收錄
+PLC_test.pdw,99184,2026-09-09T14:58:33.782370,已分類收錄
+reference/ACS-13-datasheet-page1.png,206459,2026-11-04T14:59:00.805953,已分類收錄
+reference/ACS-13-datasheet-page2.png,253549,2026-11-11T15:10:30.941200,已分類收錄
+reference/ACS-13-datasheet-page3.png,85987,2026-11-11T15:10:30.982281,已分類收錄
+reference/ACS-13-definition-source.json,530,2026-11-04T14:53:50.550391,已分類收錄
+reference/ACS-13-official-datasheet.pdf,670593,2026-11-04T14:59:00.596793,已分類收錄
+reference/ACS-13-vendor-definition.json,3443,2026-11-04T14:53:50.355044,已分類收錄
+reference/adtek-package/_32F02C449900189E063F0C9458927B05,304672430,2026-11-04T14:52:52.684719,未收錄：大型解包中間檔，保留原 MSI 與來源資料
+reference/adtek-package/_6A79F55C635FD427B5781148CBDEC9B1,434738178,2025-02-18T17:27:46,未收錄：大型解包中間檔，保留原 MSI 與來源資料
+reference/adtek-package/_DDA69945E6B4B61F6200F61390864564,441466,2024-07-23T13:28:34,未收錄：大型解包中間檔，保留原 MSI 與來源資料
+reference/adtek-package/file-table.json,7904,2026-11-04T14:52:52.336988,已分類收錄
+reference/extract_definition.py,1381,2026-11-04T14:53:49.211589,已分類收錄
+reference/inspect_msi.py,2574,2026-11-04T14:52:45.098081,已分類收錄
+reference/inspect_vendor_assets.py,1226,2026-11-04T14:54:03.630400,已分類收錄
+reference/latest-vendor-mapped-sample.json,440,2026-11-04T14:56:07.107633,已分類收錄
+reference/US-CTV-official.pdf,342522,2026-11-04T14:52:00.473729,已分類收錄
+reference/US-CTV-page1.png,168873,2026-11-04T14:52:18.223496,已分類收錄
+reference/US-CTV-page2.png,39932,2026-11-04T14:52:18.240830,已分類收錄
+reference/vendor-assets/ACS-12.json,3099,2026-11-04T14:54:04.881829,已分類收錄
+reference/vendor-assets/ACS-13.json,3799,2026-11-04T14:54:04.879830,已分類收錄
+reference/vendor-assets/CPM-30.json,28764,2026-11-04T14:54:04.881829,已分類收錄
+reference/vendor-assets/ems.min.js,3216115,2026-11-04T14:54:04.878825,已分類收錄
+reference/vendor-assets/main.b2fa5589.js,22286289,2026-11-04T14:54:04.920436,已分類收錄
+reference/vendor-assets/mqttws31.min.js,30185,2026-11-04T14:54:04.924623,已分類收錄
+reference/vendor-assets/MWH-7A.json,3485,2026-11-04T14:54:04.881829,已分類收錄
+reference/確認結果.txt,1853,2026-11-04T14:55:36.735179,已分類收錄

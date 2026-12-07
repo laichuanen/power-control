@@ -1,0 +1,12 @@
+{
+  "time_utc": "2026-11-04T06:56:05.984788+00:00",
+  "meter_reported_values": {
+    "voltage_V": 119.02057647705078,
+    "i1_A": 0.0,
+    "i2_A": 1.0558185577392578,
+    "average_A": 0.5279092788696289
+  },
+  "CT_configuration_verified": false,
+  "source": "Latest existing observer CSV sample",
+  "response_hex": "01 03 20 42 ee 0a 89 00 00 00 00 3f 87 25 10 3f 07 25 10 00 00 00 00 bf e2 6d b8 bf e2 6d b8 00 00 00 00 4d 5c"
+}

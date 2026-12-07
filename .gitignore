@@ -1,0 +1,21 @@
+# 大型安裝檔：不進版控，從雲端下載後放回 tools/（清單見 README）
+/tools/*.msi
+/tools/*.exe
+/tools/*.zip
+
+# 從原廠軟體解出的前端程式：體積大且屬原廠著作，不進版控
+/research/reference/vendor-assets/*.js
+
+# observer 執行時產生的檔案（每次讀取都會變動）
+/observer/observations.csv
+/observer/data-audit.json
+/observer/server.log
+/observer/server-error.log
+
+# 快取與系統檔
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

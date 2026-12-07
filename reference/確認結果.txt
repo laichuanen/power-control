@@ -1,0 +1,36 @@
+ACS-13 原廠資料定義核對
+
+來源：ADTEK 官方 AD-SeeS-Mate 2.18.0 安裝套件。
+官方產品頁、下載網址與 SHA256 記於 ACS-13-definition-source.json。
+唯讀解開 MSI 與 cabinet；沒有安裝或啟動廠商程式。
+從內含 ems_service.exe 的封裝檔案中讀出 products/ACS-13.json。
+
+暫存器以 Modbus PDU 零起算，功能碼03已經實機成功回應：
+0–1   uAvg 電壓 V
+2–3   i1 第一電流 A
+4–5   i2 第二電流 A
+6–7   iAvg 平均電流 A
+12–13 pSum 總有效功率 W
+18–19 qSum 總無效功率 VAR
+30–31 activeEnergySum 總有效電能 kWh
+36–37 reactiveEnergySum 總無效電能 kVARh
+48–49 pfAvg 平均功率因數
+50–51 freq 頻率 Hz
+
+上述欄位的原廠定義均為 dataSize=8, byteOrder=0, wordOrder=0, ratio=1。
+原廠 ems.min.js 明確列出：float32=8, highByte=0, highWord=0。
+其通用解碼流程按高字組、高位元組排列，使用 DataView.getFloat32(0)，
+預設大端序，然後除以 ratio。故以 IEEE754 Float32 ABCD 解讀，不額外乘100。
+現有實機資料亦符合 iAvg=(i1+i2)/2 的關係。
+
+CT：使用者提供 US-CTV-16-100-2。
+官方 US-CTV Rev2.2 規格與選型表確認：孔徑16mm，一次側額定100A，二次側333mVac。
+-2 為官方選型字串的固定段，文件未另外解釋其含義；不自行推斷。
+
+限制：
+1. 此為原廠軟體的量測資料定義，不是完整電表設定通訊手冊。
+2. 沒有找到 CT 一次側設定暫存器，尚未讀取或改動電表CT設定。
+3. 電表完整型號與韌體尚未由設備識別回應核對；原始需求為ACS-13。
+4. I1/I2 對應現場哪個負載，尚需核對。
+5. 讀值為電表依其現有設定回報的值，不代表量測精度已由參考儀器驗證。
+6. 本機介面仍只讀取0–15；沒有寫入電表或PLC，也沒有啟用自動斷電。

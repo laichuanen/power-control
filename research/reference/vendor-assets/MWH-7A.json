@@ -1,0 +1,106 @@
+{
+    "name": "MWH-7A",
+    "displayName": "MWH-7A",
+    "wireURegister": "",
+    "wireUDefine": {
+        "0": "0"
+    },
+    "channels": [
+        {
+            "name": "0",
+            "attributes": [
+                {
+                    "name": "uAvg",
+                    "ratio": 1,
+                    "unit": "V",
+                    "registers": ["0x0000", "0x0001"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "iAvg",
+                    "ratio": 1,
+                    "unit": "A",
+                    "registers": ["0x0004", "0x0005"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "freq",
+                    "ratio": 1,
+                    "unit": "Hz",
+                    "registers": ["0x0014", "0x0015"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "pfAvg",
+                    "ratio": 1,
+                    "unit": "",
+                    "registers": ["0x0012", "0x0013"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "pSum",
+                    "ratio": 1,
+                    "unit": "W",
+                    "registers": ["0x0006", "0x0007"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "qSum",
+                    "ratio": 1,
+                    "unit": "VAR",
+                    "registers": ["0x0008", "0x0009"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "activeEnergySum",
+                    "ratio": 1,
+                    "unit": "kWh",
+                    "registers": ["0x000c", "0x000d"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "reactiveEnergySum",
+                    "ratio": 1,
+                    "unit": "kVARh",
+                    "registers": ["0x000e", "0x000f"],
+                    "supportWireU": ["0"],
+                    "dataSize": 8,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                },
+                {
+                    "name": "digitalOutput",
+                    "ratio": 1,
+                    "unit": "",
+                    "funCode": 1,
+                    "registers": ["0x0000"],
+                    "supportWireU": ["0"],
+                    "dataSize": 10,
+                    "byteOrder": 0,
+                    "wordOrder": 0
+                }
+            ]
+        }
+    ]
+}

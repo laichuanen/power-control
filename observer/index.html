@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS-13 監控</title>
+<style>
+:root{color-scheme:dark;--bg:#101719;--panel:#182225;--line:#314044;--ink:#e7efec;--muted:#a0b5b4;--mint:#7ce2c0;--amber:#edc47c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,'Microsoft JhengHei',sans-serif}main{max-width:1240px;margin:auto;padding:35px 32px}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:30px;margin:3px 0}h2{font-size:17px;margin:0 0 16px}.muted{color:var(--muted)}.badge{border:1px solid #486b60;border-radius:20px;padding:6px 15px;color:var(--mint);white-space:nowrap}.notice{padding:15px 20px;border-left:3px solid var(--amber);background:#2a2821;color:#e3d6b5;margin:25px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:21px}.value{font-size:23px;margin:8px 0}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0}button,select,.download{font:inherit;border-radius:7px;padding:9px 15px;background:#233236;color:var(--ink);border:1px solid #4a6062}button{cursor:pointer}button.primary{background:var(--mint);color:#10241d;border:0;font-weight:700}button:disabled{opacity:.4;cursor:default}.download{text-decoration:none;margin-left:auto}label{color:var(--muted)}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.charthead{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}canvas{width:100%;height:270px;display:block}.hint{font-size:13px;color:var(--muted)}.error{color:#ffae9f;min-height:26px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted);font-weight:500}.tablewrap{overflow:auto;max-height:395px}code{font:13px/1.8 Consolas,monospace;word-break:break-all}.lower{margin-top:16px}.steps{padding-left:20px;color:var(--muted)}footer{margin-top:22px;font-size:12px;color:var(--muted)}#status[data-state=ok]{color:var(--mint)}#status[data-state=bad]{color:#ffae9f}.live{color:var(--mint)}@media(max-width:800px){main{padding:22px 16px}.cards,.grid{grid-template-columns:1fr}header{align-items:flex-start}.download{margin-left:0}h1{font-size:25px}}
+summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:20px}.reading{display:flex;gap:18px;align-items:baseline}.reading>span:first-child{font-size:38px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.notice{margin:18px 0}.error:empty{display:none}</style>
+<main>
+<header><h1>ACS-13 監控</h1><span class="badge">只讀取 · 斷電未啟用</span></header>
+<div class="notice">已採用 ACS-13 原廠資料定義。顯示電表回報值；電表內的 CT 比例尚未核對，斷電功能未啟用。</div>
+<section class="cards">
+<div class="card"><div class="muted">連線狀態</div><div id="status" class="value" role="status">尚未讀取</div><small>SOYAL · 192.168.1.127</small></div>
+<div class="card"><div class="muted">最後更新</div><div class="value" id="last">—</div><small id="age">尚無資料</small></div>
+<div class="card"><div class="muted">本次讀取</div><div class="value"><span id="samples">0</span> <small class="muted">筆</small></div><small id="logging">讀取成功後自動儲存</small></div>
+</section>
+<div class="controls"><button id="start" class="primary">開始讀取</button><button id="once">讀取一次</button><span class="hint">每 2 秒更新</span><a class="download" href="/export.csv" download="observations.csv">下載紀錄 CSV</a></div>
+<div id="error" class="error" role="alert"></div>
+<section class="cards lower" style="margin-bottom:16px">
+<div class="card"><div class="muted">電流 I1 · 電表回報</div><div class="value" id="meterI1">—</div><small>CT 端子 25、24 · 位址 2–3</small></div>
+<div class="card"><div class="muted">電流 I2 · 電表回報</div><div class="value" id="meterI2">—</div><small>位址 4–5</small></div>
+<div class="card"><div class="muted">電壓 · 電表回報</div><div class="value" id="meterV">—</div><small id="meterFreshness">等待資料</small></div>
+</section>
+<section class="panel">
+<div class="charthead"><h2>數值變化</h2><label>查看資料 <select id="pair" aria-label="選擇資料位址"></select></label></div>
+<div class="reading"><span id="selectedValue">—</span><span class="hint" id="selectedUnit">A · 電表回報，CT 比例待核對</span></div>
+<canvas id="chart" aria-label="所選資料的變化曲線"></canvas>
+<div id="chartinfo" class="hint">按「開始讀取」顯示資料。</div>
+<div class="controls"><label>時間範圍 <select id="window"><option value="30">最近 30 秒</option><option value="60" selected>最近 1 分鐘</option><option value="300">最近 5 分鐘</option></select></label><label>縱軸 <select id="axis"><option value="auto">自動放大</option><option value="zero">包含零點</option></select></label></div>
+<div id="hoverValue" class="hint" role="status">移到曲線上或點選曲線，查看單筆時間與數值。</div>
+<div class="cards lower"><div class="card">最小值<div id="statMin" class="value">—</div></div><div class="card">平均值<div id="statMean" class="value">—</div></div><div class="card">最大值<div id="statMax" class="value">—</div></div></div>
+<p class="hint" id="statsNote">統計所選資料與時間範圍；原始回報值未除以穿線次數。</p>
+</section>
+<section class="panel lower">
+<h2>燈泡狀態標記</h2><div class="hint">按下按鈕只記錄當下時間，不會控制電源。確認顯示「可標記」後，在實際亮／滅時標記；每個狀態建議維持至少 15 秒。</div>
+<div id="markerReady" role="status">正在連線，等待即時資料。</div>
+<div class="controls"><button id="resumeReading" hidden>恢復讀取</button><button id="markOn" disabled>標記：燈亮</button><button id="markOff" disabled>標記：燈滅</button><button id="exportEvents">下載標記 CSV</button></div>
+<div id="eventStatus" class="hint" role="status">標記保存在這個瀏覽器；不會寫入電表。</div>
+<div class="tablewrap"><table><thead><tr><th>時間（本機）</th><th>狀態標記</th><th>最近樣本時間</th><th>最近樣本距離</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+<section class="panel lower">
+<h2>最近 15 筆讀取</h2><div class="hint">A、W 均為原始回報值，未除以 3 圈。更多小數僅供比對，不代表量測精確度。</div>
+<div class="tablewrap"><table><thead><tr><th>時間</th><th>I1（A）</th><th>I2（A）</th><th>總功率（W）</th></tr></thead><tbody id="recentRows"><tr><td colspan="4">尚無資料</td></tr></tbody></table></div>
+</section>
+<details class="panel lower"><summary>進階：讀取設定與原始資料</summary>
+<div class="controls"><label>讀取範圍 <select id="range"><option value="16">位址 0–15</option><option value="2">位址 0–1</option></select></label><label>數值格式 <select id="order"><option value="0">Float32 · ABCD（原廠定義）</option></select></label></div>
+<div class="grid"><div><h2>原始資料</h2><div class="tablewrap"><table><thead><tr><th>位址（0 起算）</th><th>整數 UInt16</th><th>十六進位</th></tr></thead><tbody id="regs"><tr><td colspan="3">尚無資料</td></tr></tbody></table></div></div>
+<div><h2>格式比對</h2><div class="hint">主畫面依原廠定義使用 ABCD；CDAB 僅供原始資料比對。未命名的位址用途尚未核對。</div><div class="tablewrap"><table><thead><tr><th>位址組</th><th>ABCD</th><th>CDAB</th></tr></thead><tbody id="floats"><tr><td colspan="3">尚無資料</td></tr></tbody></table></div></div></div>
+<h2 class="lower">最近成功回應（CRC 正確）</h2><code id="packet">—</code>
+<div class="hint lower">RTU over TCP · 1621 · 站號 1 · 功能碼 03 · 9600 / 8N1</div>
+</details>
+<details class="panel lower"><summary>資料來源與尚待確認事項</summary>
+<p>資料定義：ADTEK AD-SeeS-Mate 2.18.0 套件內的 ACS-13.json。電壓、I1、I2、平均電流與總有效功率皆為 Float32，高位元組／高字組在前，軟體比例為 1。</p>
+<p>CT：US-CTV-16-100-2，依官方規格為 100 A／333 mV。這是感測器額定值，不是畫面數字的乘數。</p>
+<p>依原廠接線圖，端子 25、24 對應 I1；端子 23、22 對應 I2。目前測試使用三次穿線，畫面保留未除以圈數的原始回報值。電表設定與實際量測仍待核對，沒有執行校準或啟用斷電。</p>
+</details>
+<footer>連續 3 次讀取失敗會自動暫停。暫停後，進行中的查詢仍會完成。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let running=false,busy=false,timer=null,lastGood=0,total=0,failures=0,history=[];
+const fmt=n=>n===null?'非有限值':Number(n).toLocaleString('en-US',{maximumSignificantDigits:8});
+const meterMap={"0": {"name": "電壓", "unit": "V", "key": "uAvg"}, "2": {"name": "電流 I1", "unit": "A", "key": "i1"}, "4": {"name": "電流 I2", "unit": "A", "key": "i2"}, "6": {"name": "平均電流", "unit": "A", "key": "iAvg"}, "12": {"name": "總有效功率", "unit": "W", "key": "pSum"}};
+function pairOptions(){let old=$('pair').value||'2';$('pair').innerHTML='';for(const [address,item] of Object.entries(meterMap)){if(Number(address)+1>=Number($('range').value))continue;let o=document.createElement('option');o.value=address;o.textContent=`${item.name}（${item.unit}）`;$('pair').append(o)}if([...$('pair').options].some(o=>o.value===old))$('pair').value=old;draw()}
+function updateMeterCards(data){for(const [id,addr,unit] of [['meterI1',2,'A'],['meterI2',4,'A'],['meterV',0,'V']]){const value=data?.pairs.find(p=>p.address===addr)?.floats[0];$(id).textContent=Number.isFinite(value)?value.toFixed(3)+' '+unit:'—'}$('meterFreshness').textContent=data?'最近有效讀取':'無有效新資料';}
+
+function setRunning(value){running=value;$('start').textContent=value?'暫停讀取':'開始讀取';$('range').disabled=value||busy;clearTimeout(timer);if(!value&&lastGood&&failures===0){$('status').textContent='已暫停';$('status').dataset.state=''}}
+async function sample(){if(busy)return;busy=true;$('once').disabled=true;$('range').disabled=true;let ok=false;try{const res=await fetch('/api/sample',{method:'POST',headers:{'Content-Type':'application/json','X-Observer':'read-only'},body:JSON.stringify({count:Number($('range').value)})});const data=await res.json();if(!res.ok)throw Error(data.error);ok=true;lastGood=Date.parse(data.time);total++;failures=0;$('status').textContent=running?'已連線 · 讀取中':'已連線 · 單次完成';$('status').dataset.state='ok';$('last').textContent=new Date(lastGood).toLocaleTimeString('zh-TW');$('samples').textContent=total;$('logging').textContent=data.log_saved?'已自動儲存，可下載 CSV':'CSV 寫入失敗；此筆僅顯示在畫面';$('error').textContent='';updateMeterCards(data);$('packet').textContent=data.response_hex;$('regs').innerHTML=data.registers.map((v,i)=>`<tr><td>${i}</td><td>${v}</td><td>0x${v.toString(16).toUpperCase().padStart(4,'0')}</td></tr>`).join('');$('floats').innerHTML=data.pairs.map(p=>`<tr><td>${p.address}–${p.address+1}</td><td>${fmt(p.floats[0])}</td><td>${fmt(p.floats[1])}</td></tr>`).join('');history.push({time:lastGood,pairs:data.pairs});}catch(e){updateMeterCards(null);failures++;$('status').textContent='讀取失敗';$('status').dataset.state='bad';$('error').textContent=e.message+'。舊資料保留，並非即時數值。';history.push({time:Date.now(),pairs:[]});if(failures>=3){setRunning(false);$('error').textContent+=' 已連續失敗 3 次，自動暫停。'}}finally{history=history.slice(-600);draw();busy=false;$('range').disabled=running;setTimeout(()=>{$('once').disabled=running},2000);if(running)timer=setTimeout(sample,2000)}}
+$('start').onclick=()=>{setRunning(!running);$('once').disabled=running;if(running)sample();updateMarkerState()};$('once').onclick=sample;$('range').onchange=()=>{history=[];updateMeterCards(null);pairOptions()};$('pair').onchange=draw;$('order').onchange=draw;
+// Embedded in index.html. Local display and manual event records only.
+const timeLabel=t=>new Date(t).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const detailNumber=v=>Number.isFinite(v)?v.toFixed(3):'—';
+let eventMarks=[];
+try{const saved=JSON.parse(localStorage.getItem('acs13-events-v1')||'[]');if(Array.isArray(saved))eventMarks=saved.filter(e=>Number.isFinite(e.time)&&['燈亮','燈滅'].includes(e.label)).slice(-200);}catch{}
+let chartView=null;
+function markerReadiness(){
+ const age=lastGood?(Date.now()-lastGood)/1000:Infinity;
+ const latest=history.at(-1),i1=latest?.pairs.find(p=>p.address===2)?.floats[0];
+ if(!running)return '讀取已暫停，請先恢復讀取。';
+ if(failures>0)return '最近一次讀取失敗，等待新資料後才能標記。';
+ if(!lastGood||age<0||age>6)return '尚無即時資料，等待新資料後才能標記。';
+ if(!latest||latest.time!==lastGood||!Number.isFinite(i1))return '目前沒有有效 I1，請使用位址 0–15 讀取範圍。';
+ return '';
+}
+function updateMarkerState(){
+ const reason=markerReadiness();
+ $('markOn').disabled=!!reason;$('markOff').disabled=!!reason;
+ $('resumeReading').hidden=running;
+ $('markerReady').textContent=reason||`可標記 · 最近樣本 ${timeLabel(lastGood)} · ${Math.max(0,(Date.now()-lastGood)/1000).toFixed(1)} 秒前`;
+ $('markerReady').style.color=reason?'#edc47c':'#7ce2c0';
+}
+function beginReading(){
+ if(!running){setRunning(true);$('once').disabled=true;sample();}
+ updateMarkerState();
+}
+$('resumeReading').onclick=beginReading;
+function visibleReadings(){
+ const end=history.at(-1)?.time||Date.now(),start=end-Number($('window').value)*1000,addr=Number($('pair').value);
+ return {start,end,addr,points:history.filter(d=>d.time>=start&&d.time<=end).map(d=>({t:d.time,v:d.pairs.find(p=>p.address===addr)?.floats[0]}))};
+}
+function renderEvents(){
+ $('events').replaceChildren();
+ for(const e of eventMarks.slice(-10).reverse()){
+  const tr=document.createElement('tr');
+  for(const text of [new Date(e.time).toLocaleDateString('zh-TW')+' '+timeLabel(e.time),e.label,Number.isFinite(e.sampleTime)?timeLabel(e.sampleTime):'舊標記未保存',Number.isFinite(e.sampleAge)?e.sampleAge.toFixed(1)+' 秒前'+(e.sampleAge>6?'（過期）':''):'無樣本']){const td=document.createElement('td');td.textContent=text;tr.append(td);}
+  $('events').append(tr);
+ }
+ if(!eventMarks.length)$('events').innerHTML='<tr><td colspan="4">尚無標記</td></tr>';
+}
+function markLamp(label){
+ const reason=markerReadiness();
+ if(reason){$('eventStatus').textContent='未新增標記：'+reason;updateMarkerState();return;}
+ const time=Date.now(),latest=history.at(-1),value=addr=>latest.pairs.find(p=>p.address===addr)?.floats[0]??null;
+ eventMarks.push({time,label,sampleAge:(time-lastGood)/1000,sampleTime:lastGood,i1:value(2),i2:value(4),power:value(12)});eventMarks=eventMarks.slice(-200);
+ try{localStorage.setItem('acs13-events-v1',JSON.stringify(eventMarks));$('eventStatus').textContent=`已記錄 ${timeLabel(time)} ${label}；這是手動標記，沒有控制電源。`;}
+ catch{$('eventStatus').textContent='已加入本頁，但瀏覽器儲存失敗；請下載標記 CSV 保存。';}
+ renderEvents();draw();
+}
+$('markOn').onclick=()=>markLamp('燈亮');$('markOff').onclick=()=>markLamp('燈滅');
+$('exportEvents').onclick=()=>{
+ const rows=['time_utc,local_time,label,last_sample_time_utc,last_sample_age_seconds,i1_raw_A,i2_raw_A,total_power_raw_W',...eventMarks.map(e=>[new Date(e.time).toISOString(),timeLabel(e.time),e.label,Number.isFinite(e.sampleTime)?new Date(e.sampleTime).toISOString():'',e.sampleAge??'',e.i1??'',e.i2??'',e.power??''].join(','))];
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='lamp-events.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('window').onchange=()=>{$('hoverValue').textContent='移到曲線上或點選曲線，查看單筆時間與數值。';draw();};$('axis').onchange=draw;
+function draw(){
+ updateMarkerState();
+ const c=$('chart'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(r.width,200),h=270,pad=65,right=15,top=30,bottom=32;
+ c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+ const {start,end,addr,points}=visibleReadings(),valid=points.filter(p=>Number.isFinite(p.v)),unit=meterMap[addr]?.unit||'';
+ let min=valid.length?Math.min(...valid.map(p=>p.v)):0,max=valid.length?Math.max(...valid.map(p=>p.v)):1;
+ if($('axis').value==='zero'){min=Math.min(0,min);max=Math.max(0,max);}
+ if(max===min){const margin=Math.max(Math.abs(max)*.01,.001);min-=margin;max+=margin;}
+ const span=Math.max(end-start,2000),px=t=>pad+(t-start)/span*(w-pad-right),py=v=>top+(max-v)/(max-min)*(h-top-bottom);
+ chartView={start,end,points,pad,right,w,unit};x.font='11px system-ui';
+ for(let i=0;i<5;i++){const y=top+i*(h-top-bottom)/4;x.strokeStyle='#314044';x.beginPath();x.moveTo(pad,y);x.lineTo(w-right,y);x.stroke();x.fillStyle='#a0b5b4';x.fillText((max-i*(max-min)/4).toPrecision(4),2,y+4);}
+ x.strokeStyle='#7ce2c0';x.lineWidth=2;x.beginPath();let pen=false,previousTime=0;
+ for(const p of points){if(!Number.isFinite(p.v)){pen=false;continue;}if(p.t-previousTime>6000)pen=false;if(pen)x.lineTo(px(p.t),py(p.v));else x.moveTo(px(p.t),py(p.v));pen=true;previousTime=p.t;}x.stroke();
+ for(const p of valid){x.fillStyle='#7ce2c0';x.beginPath();x.arc(px(p.t),py(p.v),2.5,0,7);x.fill();}
+ const marks=eventMarks.filter(e=>e.time>=start&&e.time<=end);
+ marks.forEach((e,i)=>{const at=px(e.time);x.strokeStyle=e.label==='燈亮'?'#edc47c':'#b6baf8';x.fillStyle=x.strokeStyle;x.setLineDash([4,4]);x.beginPath();x.moveTo(at,top);x.lineTo(at,h-bottom);x.stroke();x.setLineDash([]);x.textAlign=at>w-90?'right':'left';x.fillText(e.label,at,12+(i%2)*12);});
+ x.fillStyle='#a0b5b4';x.textAlign='left';x.fillText(timeLabel(start),pad,h-8);x.textAlign='center';x.fillText(timeLabel(start+span/2),(pad+w-right)/2,h-8);x.textAlign='right';x.fillText(timeLabel(end),w-right,h-8);
+ const fresh=lastGood&&Date.now()-lastGood<=6000,latest=history.at(-1)?.pairs.find(p=>p.address===addr)?.floats[0];
+ $('selectedValue').textContent=fresh&&Number.isFinite(latest)?detailNumber(latest):'—';$('selectedUnit').textContent=unit+' · 原始回報，未除以穿線次數';
+ $('chartinfo').textContent=valid.length?`${meterMap[addr]?.name} · ${valid.length} 筆 · ${$('axis').value==='auto'?'縱軸自動放大':'縱軸包含零點'} · ${fresh?'最近有效資料':'歷史資料，非即時'}`:'按「開始讀取」顯示資料。';
+ const values=valid.map(p=>p.v);
+ for(const [id,value] of [['statMin',values.length?Math.min(...values):null],['statMean',values.length?values.reduce((a,b)=>a+b,0)/values.length:null],['statMax',values.length?Math.max(...values):null]])$(id).textContent=Number.isFinite(value)?detailNumber(value)+' '+unit:'—';
+ $('statsNote').textContent=`${meterMap[addr]?.name} · 最近 ${$('window').value} 秒（截至最後讀取時間）· ${valid.length} 筆有效值。統計不代表校準結果；未除以穿線次數。`;
+ $('recentRows').innerHTML=history.slice(-15).reverse().map(d=>{const value=addr=>detailNumber(d.pairs.find(p=>p.address===addr)?.floats[0]);return `<tr><td>${timeLabel(d.time)}</td><td>${value(2)}</td><td>${value(4)}</td><td>${value(12)}</td></tr>`;}).join('')||'<tr><td colspan="4">尚無資料</td></tr>';
+}
+$('chart').addEventListener('pointermove',e=>{
+ if(!chartView)return;const r=$('chart').getBoundingClientRect(),{start,end,points,pad,right,w,unit}=chartView,at=e.clientX-r.left;
+ if(at<pad||at>w-right)return;const time=start+(at-pad)/(w-pad-right)*(end-start);let nearest=null;
+ for(const p of points)if(!nearest||Math.abs(p.t-time)<Math.abs(nearest.t-time))nearest=p;
+ $('hoverValue').textContent=nearest&&Math.abs(nearest.t-time)<=4000?`${timeLabel(nearest.t)} · ${detailNumber(nearest.v)} ${unit}${Number.isFinite(nearest.v)?' · 原始回報值':' · 讀取失敗或此通道未讀取'}`:'這個時間附近沒有樣本。';
+});
+renderEvents();
+
+
+setInterval(()=>{updateMarkerState();if(lastGood){const age=Math.floor((Date.now()-lastGood)/1000);$('age').textContent=`${age} 秒前 · ${age>6?'資料已過期':'最近有效樣本'}`;if(age>6){updateMeterCards(null);draw();}if(age>6&&$('status').dataset.state==='ok'){$('status').textContent=running?'等待新資料 · 已過期':'已暫停 · 資料已過期';$('status').dataset.state=''}}},1000);window.addEventListener('resize',draw);pairOptions();beginReading();
+</script></html>
