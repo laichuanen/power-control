@@ -37,6 +37,7 @@ ACS-13 電表
 | 12–13 | 總有效功率 pSum | W |
 
 暫存器定義的來源與限制，見 [`reference/確認結果.txt`](reference/確認結果.txt)。
+各設備之間的串接參數（TCP、RS-485、CT、PLC）與可信度，見 [`docs/interfaces.md`](docs/interfaces.md)。
 
 ## 資料夾結構
 
